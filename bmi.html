@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+        *{
+            padding: 0;
+            margin:0;
+        }
+        body{
+            background-color: rgb(255, 122, 69);
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            
+
+        }
+        header{
+            width: 100%;
+            height: 60px;
+            background-color: rgb(50, 43, 43);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .section{
+            background-color: white;
+            width: 800px;
+            margin-top: 100px;
+            padding: 20px;
+            display: flex;
+            border-radius: 10px;
+        }
+
+        .box1{
+            width: 40%;
+        }
+        .box2{
+            width: 60%;
+
+        }
+
+        .box2 h1{
+            margin-bottom: 10px;
+        }
+
+        .box1 img{
+            width: 250px;
+        }
+
+        label{
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input{
+            width: 80%;
+            padding: 10px;
+            border: 1px solid rgb(0, 0, 0);
+            border-radius: 5px;
+        }
+        input:hover{
+            width: 80%;
+            padding: 10px;
+            border: 1px solid rgb(154, 147, 255);
+        }
+
+        .button-a{
+            margin-top: 10px;
+            gap: 10px;
+        }
+        button{
+            border:none;
+            border-radius: 5px;
+            padding: 10px;
+            cursor: pointer;
+            color: white;
+            width: 200px;
+        }
+
+        .btn-1{
+            background-color: rgb(70, 70, 255);
+        }
+        .btn-1:hover{
+            background-color: rgb(65, 125, 255);
+        }
+          .btn-2{
+            background-color: rgb(75, 75, 75);
+        }
+        .btn-2:hover{
+            background-color: rgb(116, 116, 116);
+        }
+
+            
+        #result {
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        text-align: center;
+        max-width: 385px;
+        }
+
+        .underweight { background-color: #fff3cd; color: #856404; }
+        .normal { background-color: #d4edda; color: #155724; }
+        .overweight { background-color: #ffeeba; color: #856404; }
+        .obese { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>BMI Calculator</h1>
+    </header>
+    <main>
+        <section class="section">
+            <div class="box1">
+                <img src="https://play-lh.googleusercontent.com/oRfGPvu132cuyKZXG9Z-OoWr-OlN7VFBIw60vvkBQ2Gzv4V4VdtvpwEISJ1rv9ZzTVI" alt="">
+            </div>
+            <div class="box2">
+                <h1>Calculate your BMI</h1>
+                <div class="form">
+                    <label for="Weight">Weight (Kg)</label>
+                    <input type="number" id="weight" placeholder="Enter your weight">
+
+                </div>
+                <div class="form">
+                    <label for="Height">Height (cm)</label>
+                    <input type="number" id="height" placeholder="Enter your height">
+
+                </div>
+                <div class="button-a">
+                    <button class="btn-1" onclick="calcBMI()">Calculate BMI</button>
+                    <button class="btn-2" onclick="resetBMI()">reset</button>
+                </div>
+
+                <div id="result"></div>
+
+            </div>
+        </section>
+    </main>
+    <footer>
+
+    </footer>
+
+    <script>
+        function calcBMI(){
+            let weight=document.getElementById("weight").value;
+            let height=document.getElementById("height").value;
+            let result=document.getElementById("result");
+
+            let bmi=((weight*10000)/(height*height))
+            if(bmi<18.5){
+                result.className="under weight ";
+                result.innerHTML="BMI: "+bmi + "<br>" +"You are under weight"
+            }
+            else if(bmi>=18.5&&bmi<25){
+                result.className="normal ";
+                result.innerHTML="BMI: "+bmi + "<br>" +"You have normal weight"
+            }
+             else if(bmi>=25&&bmi<30){
+                result.className="overweight ";
+                result.innerHTML="BMI: "+bmi + "<br>" +"You have over weight"
+            }
+            else{
+                result.className="obese ";
+                result.innerHTML="BMI: "+bmi + "<br>" +"You are obese"
+            }
+        }
+        function resetBMI(){
+            document.getElementById("weight").value="";
+            document.getElementById("height").value="";
+            let result=document.getElementById("result");
+            result.innerHTML="";
+            result.className="";
+        }
+    </script>
+</body>
+</html>
