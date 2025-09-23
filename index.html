@@ -108,7 +108,7 @@
         max-width: 385px;
         }
 
-        .underweight { background-color: #fff3cd; color: #856404; }
+        .underweight { background-color: #ffeeb5; color: #856404; }
         .normal { background-color: #d4edda; color: #155724; }
         .overweight { background-color: #ffeeba; color: #856404; }
         .obese { background-color: #f8d7da; color: #721c24; }
@@ -157,7 +157,7 @@
 
             let bmi = Math.round(((weight * 10000) / (height * height)) * 100) / 100;
             if(bmi<18.5){
-                result.className="under weight ";
+                result.className="underweight ";
                 result.innerHTML="BMI: "+bmi + "<br>" +"You are under weight"
             }
             else if(bmi>=18.5&&bmi<25){
