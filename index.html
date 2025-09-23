@@ -34,7 +34,7 @@
             background-color: white;
             width: 800px;
             margin-top: 100px;
-            padding: 20px;
+            padding: 80px;
             display: flex;
             border-radius: 10px;
         }
@@ -121,7 +121,7 @@
     <main>
         <section class="section">
             <div class="box1">
-                <img src="https://play-lh.googleusercontent.com/oRfGPvu132cuyKZXG9Z-OoWr-OlN7VFBIw60vvkBQ2Gzv4V4VdtvpwEISJ1rv9ZzTVI" alt="">
+                <img src="https://i.giphy.com/S5clWg4493bekgCdac.webp" alt="">
             </div>
             <div class="box2">
                 <h1>Calculate your BMI</h1>
@@ -156,6 +156,11 @@
             let result=document.getElementById("result");
 
             let bmi = Math.round(((weight * 10000) / (height * height)) * 100) / 100;
+            if(!height||!weight)
+            {
+            alert("invalid height and weight");
+            return;
+                }
             if(bmi<18.5){
                 result.className="underweight ";
                 result.innerHTML="BMI: "+bmi + "<br>" +"You are under weight"
